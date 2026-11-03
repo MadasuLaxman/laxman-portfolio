@@ -1,9 +1,10 @@
-import { ArrowDown, Download, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Mail, Sparkles } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import portrait from "@/assets/laxman-madasu.jpg";
 import { heroMetrics, profile, socialLinks, techStrip } from "@/content/profile";
 import { GitHubIcon, LinkedInIcon } from "../brand-icons";
+import { ResumePreview } from "../resume-preview";
 import { RotatingText } from "../rotating-text";
 import { buttonStyles, Container } from "../ui";
 
@@ -71,11 +72,7 @@ export function Hero() {
               Explore projects
               <ArrowDown aria-hidden="true" className="size-4" />
             </a>
-            <a href={profile.resume.href} download={profile.resume.fileName} className={buttonStyles.secondary}>
-              <Download aria-hidden="true" className="size-4" />
-              Download resume
-              <span className="font-mono text-xs text-fg-subtle">PDF</span>
-            </a>
+            <ResumePreview className={buttonStyles.secondary} />
           </div>
 
           <ul className="animate-rise mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm" style={rise(300)} aria-label="Profiles">

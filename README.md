@@ -107,6 +107,7 @@ src/
     site-header.tsx          Navigation, scroll-spy, mobile menu (client)
     theme-toggle.tsx         Light/dark toggle (client)
     copy-email.tsx           Copy-to-clipboard button (client)
+    resume-preview.tsx       "View resume" dialog with the PDF (client)
     ui.tsx                   Container, Section, buttons, tags
   content/                   All site content (see above)
   assets/                    Portrait and social-card crop
@@ -126,7 +127,7 @@ docs/                        Resume analysis and deployment guide
   the browser supports it.
 - **Rendering.** Every page is prerendered at build time. Pages revalidate weekly because the footer
   year is a cached value.
-- **Resume.** Served with `X-Robots-Tag: noindex`, so it can be downloaded but stays out of search results.
+- **Resume.** "View resume" in the hero opens a preview dialog on desktop and the browser's PDF viewer on phones; the download is in the Contact section. The PDF is served with `X-Robots-Tag: noindex` and may be framed only by this site.
 - **Motion.** Scroll reveals use CSS scroll-driven animations (no JavaScript; unsupported browsers just
   show the content). Everything decorative stops under `prefers-reduced-motion`, and the pipeline demo
   then shows its finished state. The demo only runs while on screen and can be paused.

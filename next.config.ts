@@ -31,10 +31,13 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // The resume is downloadable but kept out of search results.
+        // The resume is downloadable but kept out of search results. It may be
+        // framed by this site only, for the preview dialog; everything else is DENY.
         source: "/resume/:file*",
         headers: [
           { key: "X-Robots-Tag", value: "noindex" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "Cache-Control", value: "public, max-age=3600, must-revalidate" },
         ],
       },

@@ -116,7 +116,60 @@ test.describe("case studies", () => {
   });
 });
 
+test.describe("header and footer", () => {
+  test("header Contact button goes to the contact section", async ({ page }) => {
+    test.skip(isMobile(page), "the header button is hidden on small screens");
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.getByRole("heading", { name: "Get in touch." })).toBeInViewport();
+  });
+
+  test("mobile menu has a Contact button", async ({ page }) => {
+    test.skip(!isMobile(page), "mobile navigation only");
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL(/#contact$/);
+  });
+
+  test("footer has navigation, profiles and no build credit", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("navigation", { name: "Footer" }).getByRole("link")).toHaveCount(5);
+    await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/MadasuLaxman");
+    await expect(footer).not.toContainText("Built with");
+    await expect(footer.getByRole("link", { name: "Back to top" })).toHaveAttribute("href", "#main");
+  });
+});
+
 test.describe("resume", () => {
+  test("View resume opens a preview on desktop", async ({ page }) => {
+    test.skip(isMobile(page), "phones open the PDF in the browser viewer instead");
+    await page.goto("/");
+    const trigger = page.getByRole("link", { name: "View resume" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: /Resume/ });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("iframe")).toHaveAttribute("src", new RegExp(`${resumePath}`));
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("View resume opens the PDF in a new tab on mobile", async ({ page }) => {
+    test.skip(!isMobile(page), "mobile only");
+    await page.goto("/");
+    const trigger = page.getByRole("link", { name: "View resume" });
+    await expect(trigger).toHaveAttribute("href", resumePath);
+    await expect(trigger).toHaveAttribute("target", "_blank");
+  });
+
+  test("only the resume may be framed, and only by this site", async ({ request }) => {
+    expect((await request.get(resumePath)).headers()["x-frame-options"]).toBe("SAMEORIGIN");
+    expect((await request.get("/")).headers()["x-frame-options"]).toBe("DENY");
+  });
+
   test("downloads the real PDF", async ({ page }) => {
     await page.goto("/");
     const downloadPromise = page.waitForEvent("download");

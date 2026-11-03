@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,9 @@ import { ThemeToggle } from "./theme-toggle";
 import { button, buttonStyles, cn, Container } from "./ui";
 
 const sectionIds = navItems.map((item) => item.href.replace("/#", ""));
+// Contact is shown as the header's call-to-action button, so it leaves the text links.
+const contactLink = navItems.find((item) => item.label === "Contact") ?? { label: "Contact", href: "/#contact" };
+const sectionLinks = navItems.filter((item) => item !== contactLink);
 
 // Tracks which home-page section is in the middle of the viewport.
 function useActiveSection(enabled: boolean) {
@@ -94,7 +97,7 @@ export function SiteHeader() {
 
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-1">
-              {navItems.map((item) => {
+              {sectionLinks.map((item) => {
                 const id = item.href.replace("/#", "");
                 const isActive = active === id;
                 return (
@@ -125,14 +128,14 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <a
-              href={profile.resume.href}
-              download={profile.resume.fileName}
-              className={cn(button("secondary", "sm"), "max-sm:hidden")}
+            <Link
+              href={contactLink.href}
+              aria-current={active === "contact" ? "location" : undefined}
+              className={cn(button("primary", "sm"), "group max-sm:hidden")}
             >
-              <Download aria-hidden="true" className="size-4" />
-              Resume
-            </a>
+              {contactLink.label}
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
             <button
               ref={buttonRef}
               type="button"
@@ -168,7 +171,7 @@ export function SiteHeader() {
               <Container className="py-4">
                 <nav aria-label="Mobile">
                   <ul className="flex flex-col">
-                    {navItems.map((item) => (
+                    {sectionLinks.map((item) => (
                       <li key={item.href}>
                         <Link
                           href={item.href}
@@ -182,15 +185,10 @@ export function SiteHeader() {
                   </ul>
                 </nav>
                 <div className="mt-4 flex items-center gap-2 border-t border-border pt-4">
-                  <a
-                    href={profile.resume.href}
-                    download={profile.resume.fileName}
-                    className={cn(buttonStyles.primary, "flex-1")}
-                    onClick={() => close(false)}
-                  >
-                    <Download aria-hidden="true" className="size-4" />
-                    Download resume
-                  </a>
+                  <Link href={contactLink.href} className={cn(buttonStyles.primary, "flex-1")} onClick={() => close(false)}>
+                    {contactLink.label}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
                   {socialLinks
                     .filter((link) => link.label !== "Email")
                     .map((link) => (
