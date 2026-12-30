@@ -51,7 +51,6 @@ export const techStrip: string[] = [
   "MongoDB",
   "BM25 + RRF",
   "PaddleOCR",
-  "Tesseract",
   "TensorFlow",
   "Scikit-learn",
   "Docker",

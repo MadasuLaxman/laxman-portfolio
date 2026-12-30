@@ -75,7 +75,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Document intelligence",
     description: "Extracting structured data from scans and PDFs.",
     icon: "scan",
-    skills: ["OCR", "PaddleOCR", "Tesseract", "PyMuPDF", "pdfplumber"],
+    skills: ["OCR", "PaddleOCR", "PyMuPDF", "pdfplumber"],
   },
   {
     title: "Data science",
