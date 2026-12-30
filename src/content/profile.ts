@@ -1,6 +1,6 @@
 import type { Certification, Education, Metric, NavItem, SocialLink } from "./types";
 
-// Every value here is taken from the resume in public/resume/.
+// Values come from the resume in public/resume/ or were checked against the project's code.
 export const profile = {
   name: "Laxman Madasu",
   initials: "LM",
@@ -28,12 +28,12 @@ export const profile = {
     "Laxman Madasu is an AI/ML Engineer building LLM systems: hybrid RAG retrieval, validated structured output, provider-agnostic orchestration, AI agents and document intelligence.",
 } as const;
 
-// The four figures under the hero. Each must be on the resume.
+// The four figures under the hero. Each must be on the resume or checked against the code.
 export const heroMetrics: Metric[] = [
   { value: "33% → 100%", label: "Structure validity after a validate-and-repair pipeline", context: "Maya · 12-page evaluation set" },
   { value: "154", label: "Components indexed for hybrid BM25 + dense retrieval", context: "Maya" },
-  { value: "6", label: "LLM providers behind one interface", context: "Maya · GeethAI" },
-  { value: "190", label: "Tests covering reliability primitives", context: "GeethAI" },
+  { value: "6", label: "LLM provider adapters behind one interface", context: "Maya · GeethAI" },
+  { value: "925", label: "Automated tests across the platform", context: "GeethAI · tested prototype" },
 ];
 
 // Scrolling strip under the hero. Every item is on the resume.
@@ -88,7 +88,7 @@ export const socialLinks: SocialLink[] = [
 export const about = {
   paragraphs: [
     "I'm an AI/ML engineer at Geeth LLC, working remotely from Hyderabad for a company based in Waukesha, Wisconsin. My work sits between the model and the product: the retrieval, validation, orchestration and reliability layers that decide whether an LLM feature can be trusted.",
-    "That has meant building a multi-stage generation pipeline that took structure validity from 33% to 100% on our evaluation set, a provider-agnostic LLM layer across six providers, and the circuit breakers, locks and dead-letter queues behind a multi-tenant agent platform.",
+    "That has meant building a multi-stage generation pipeline that took structure validity from 33% to 100% on our evaluation set, a provider-agnostic LLM layer across six providers, and the circuit breaker, time limits and locks in a multi-tenant agent platform prototype.",
     "I came to this through data science: a B.Sc. in Data Science and an MCA from JNTUH. I know the classical ML and deep-learning toolkit, but most of my professional work is applied LLM systems engineering.",
   ],
   principles: [
@@ -98,7 +98,7 @@ export const about = {
     },
     {
       title: "Constrain the model",
-      body: "Schemas, grounded retrieval and deny-by-default permissions narrow what an LLM is allowed to produce or do.",
+      body: "Schemas, grounded retrieval and scoped tool permissions narrow what an LLM is allowed to produce or do.",
     },
     {
       title: "Design for failure",

@@ -56,7 +56,6 @@ export const skillGroups: SkillGroup[] = [
       "Circuit breakers",
       "Distributed locking",
       "Idempotency",
-      "Dead-letter queues",
       "Multi-tenant isolation",
     ],
   },
