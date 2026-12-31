@@ -12,7 +12,7 @@ export function Projects() {
       index="03"
       label="Selected projects"
       title="LLM systems I have designed and built."
-      description="All three are proprietary work at Geeth LLC, so there is no public code or demo. Each case study explains the architecture and decisions at the level of detail on my resume."
+      description="This is proprietary work at Geeth LLC, so there is no public code or demo. Each case study explains the architecture, the decisions, and what the numbers do and don't show."
     >
       <ol className="space-y-6 sm:space-y-8">
         {projects.map((project, index) => (

@@ -7,7 +7,8 @@
 Personal portfolio for Laxman Madasu, AI/ML Engineer. It has a home page (hero, about, an animated
 pipeline walk-through, projects, experience, skills, contact) and a case-study page for each featured project.
 
-Every factual claim on the site comes from the resume PDF in `public/resume/`. Nothing is added beyond it.
+Personal details, education and certifications come from the resume PDF in `public/resume/`. Project claims are
+checked against each project's code and stored test results, and every case study says what its numbers don't show.
 
 ## Stack
 

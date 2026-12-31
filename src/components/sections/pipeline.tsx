@@ -17,7 +17,7 @@ export function Pipeline() {
         <PipelineDemo />
       </div>
       <p className="mt-5 text-sm text-fg-muted">
-        Real results from this pipeline: structure validity rose from 33% to 100% on a 12-page evaluation set.{" "}
+        In the real system, an allow-list of 128 component types decides what may appear on a page, not the model.{" "}
         <Link
           href="/projects/maya"
           prefetch

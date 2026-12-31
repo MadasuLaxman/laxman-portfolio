@@ -48,7 +48,7 @@ export type Decision = {
 export type Project = {
   slug: string;
   name: string;
-  /** Short subtitle as written on the resume. */
+  /** Short subtitle shown next to the name. */
   kind: string;
   company: string;
   role: string;
@@ -67,7 +67,7 @@ export type Project = {
   validation: { title: string; body: string }[];
   /** What each piece of evidence measures, and where its limits are. No new claims. */
   evidence?: { metric: string; measures: string; doesNotShow: string }[];
-  /** Resume bullets: what I personally did. */
+  /** What I personally did, in resume-bullet form. */
   contributions: string[];
   /** Optional deeper story, e.g. a debugging investigation. */
   story?: { title: string; problem: string; cause: string; fix: string };

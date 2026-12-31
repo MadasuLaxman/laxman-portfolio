@@ -8,7 +8,7 @@ import { cn } from "./ui";
 /*
  * Animated illustration of the Maya generation pipeline. The prompt, plan,
  * component names and JSON are made up for the illustration (and labelled so on
- * the page); the stages and their order are the ones on the resume.
+ * the page); the stages and their order are the real ones.
  */
 
 const PROMPT = "A portfolio for a data scientist with a hero, a project grid and a contact form.";

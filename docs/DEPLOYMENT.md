@@ -65,7 +65,7 @@ domain (`laxman-portfolio-sigma.vercel.app`), which broke link previews.
 
 - [ ] The site loads, and the theme toggle and mobile menu work.
 - [ ] **Download resume** downloads the PDF.
-- [ ] All three case studies load, and `/projects/anything-else` shows the 404 page.
+- [ ] All case studies load, and `/projects/anything-else` shows the 404 page.
 - [ ] `/robots.txt` and `/sitemap.xml` list `laxmanmadasu-portfolio.vercel.app`.
 - [ ] The latest GitHub Actions run is green.
 

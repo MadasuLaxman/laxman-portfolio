@@ -30,13 +30,13 @@ export const profile = {
 
 // The four figures under the hero. Each must be on the resume or checked against the code.
 export const heroMetrics: Metric[] = [
-  { value: "33% → 100%", label: "Structure validity after a validate-and-repair pipeline", context: "Maya · 12-page evaluation set" },
-  { value: "154", label: "Components indexed for hybrid BM25 + dense retrieval", context: "Maya" },
-  { value: "6", label: "LLM provider adapters behind one interface", context: "Maya · GeethAI" },
+  { value: "0.50 → 0.82", label: "Retrieval recall after a redesign", context: "Maya · offline test" },
+  { value: "128", label: "Components indexed for hybrid BM25 + dense retrieval", context: "Maya" },
+  { value: "6", label: "LLM provider adapters behind one interface", context: "GeethAI" },
   { value: "925", label: "Automated tests across the platform", context: "GeethAI · tested prototype" },
 ];
 
-// Scrolling strip under the hero. Every item is on the resume.
+// Scrolling strip under the hero. Every item is on the resume or used in a featured project.
 export const techStrip: string[] = [
   "Python",
   "FastAPI",
@@ -54,6 +54,7 @@ export const techStrip: string[] = [
   "TensorFlow",
   "Scikit-learn",
   "Docker",
+  "GitHub Actions",
   "AWS",
   "Streamlit",
 ];
@@ -87,7 +88,7 @@ export const socialLinks: SocialLink[] = [
 export const about = {
   paragraphs: [
     "I'm an AI/ML engineer at Geeth LLC, working remotely from Hyderabad for a company based in Waukesha, Wisconsin. My work sits between the model and the product: the retrieval, validation, orchestration and reliability layers that decide whether an LLM feature can be trusted.",
-    "That has meant building a multi-stage generation pipeline that took structure validity from 33% to 100% on our evaluation set, a provider-agnostic LLM layer across six providers, and the circuit breaker, time limits and locks in a multi-tenant agent platform prototype.",
+    "Across three products the pattern is the same: the model proposes, and code checks. That means checking that a bank statement adds up, that a quote is really in the document, or that a page uses only components that exist.",
     "I came to this through data science: a B.Sc. in Data Science and an MCA from JNTUH. I know the classical ML and deep-learning toolkit, but most of my professional work is applied LLM systems engineering.",
   ],
   principles: [

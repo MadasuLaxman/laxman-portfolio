@@ -35,7 +35,7 @@ export function Skills() {
       index="05"
       label="Skills"
       title="Tools I use, grouped by the problem they solve."
-      description="Everything here is on my resume. Proficiency is shown through the projects above rather than with ratings."
+      description="Everything here comes from my resume or the projects above. Proficiency is shown through that work rather than with ratings."
     >
       {/* Dense packing backfills gaps so rows stay full at every column count. */}
       <ul className="grid grid-flow-row-dense gap-4 md:grid-cols-2 lg:grid-cols-3">

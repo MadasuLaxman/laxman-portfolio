@@ -7,9 +7,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const resumePath = "/resume/Laxman_Madasu_AI_ML_Engineer_Resume.pdf";
 const caseStudies = [
-  { slug: "maya", name: "Maya" },
-  { slug: "geethai-platform", name: "GeethAI" },
   { slug: "ai-smart-scanner", name: "AI Smart Scanner" },
+  { slug: "geethai-platform", name: "GeethAI" },
+  { slug: "maya", name: "Maya" },
 ];
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
@@ -23,7 +23,7 @@ test.describe("home page", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Laxman Madasu");
     await expect(page.getByRole("img", { name: "Portrait of Laxman Madasu" })).toBeVisible();
-    await expect(page.locator("#projects article")).toHaveCount(3);
+    await expect(page.locator("#projects article")).toHaveCount(caseStudies.length);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);

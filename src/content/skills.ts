@@ -1,6 +1,6 @@
 import type { SkillGroup } from "./types";
 
-// Only skills listed on the resume or named in its project bullets.
+// Only skills listed on the resume or used in a featured project.
 // Order matters: with the two wide cards here, the bento grid fills every row
 // at both two and three columns (see sections/skills.tsx).
 export const skillGroups: SkillGroup[] = [
@@ -13,6 +13,8 @@ export const skillGroups: SkillGroup[] = [
       "Prompt engineering",
       "Structured JSON generation",
       "Function / tool calling",
+      "LLM evaluation",
+      "Grounding & citations",
       "LangChain",
     ],
   },
@@ -36,10 +38,10 @@ export const skillGroups: SkillGroup[] = [
     icon: "bot",
     skills: [
       "AI agents",
-      "Multi-agent pipelines",
       "Multi-stage generation pipelines",
       "Provider-agnostic LLM layers",
       "Cross-provider fallback",
+      "Human confirmation",
     ],
   },
   {
@@ -50,11 +52,13 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "Python",
       "FastAPI",
+      "Pydantic",
       "REST API design",
       "Async / await",
       "SSE streaming",
       "Circuit breakers",
       "Distributed locking",
+      "Job queues & leases",
       "Idempotency",
       "Multi-tenant isolation",
     ],
@@ -111,6 +115,7 @@ export const skillGroups: SkillGroup[] = [
       "AWS (EC2, S3, Lambda, SQS)",
       "Docker",
       "Docker Compose",
+      "GitHub Actions",
       "Streamlit",
       "Git",
       "GitHub",

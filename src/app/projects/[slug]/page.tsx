@@ -122,8 +122,8 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
               <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fg-subtle" />
               <span>
                 Proprietary work at {project.company}. The code and internal details aren&apos;t public, so this case
-                study stays at the level of detail on my resume. The diagram shows the system&apos;s structure, not its
-                implementation.
+                study covers the design, the decisions and the test results. The diagram shows the system&apos;s
+                structure, not its implementation.
               </span>
             </p>
           ) : null}
